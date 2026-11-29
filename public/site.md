@@ -226,6 +226,30 @@ Freelance delivery of backend and mobile solutions with CI/CD and agile executio
 
 Production case studies and open-source backends: problem, solution, impact, and stack.
 
+### Task Manager API
+
+**Problem.** AI coding tools write plausible code fast, but plausible is not correct — race conditions, authorization gaps and tests that cannot fail slip through unless the process is built to catch them.
+
+**Solution.** Built a Django REST API (DRF, PostgreSQL, Celery + Redis, JWT) in the HackSoft services/selectors style with a React + TypeScript client, in stages with Claude Code: 15 written ADRs, failing tests first, row locks on concurrent writes, Redis rate limiting, frontend types generated from the OpenAPI schema, and a six-job CI.
+
+**Impact.** 459 backend tests at 99% coverage, 230 frontend tests and 45 Playwright E2E tests; p95 ≤ 85 ms with 3 queries per list request at 1,000 tasks; 88 AI mistakes logged with how each was detected and fixed.
+
+**Stack:** Python, Django, DRF, PostgreSQL, Celery, Redis, React, TypeScript, Playwright
+
+- GitHub: https://github.com/franpandol/django-task-management-services-and-selectors
+
+### This portfolio
+
+**Problem.** A CV site has to work for recruiters, search engines and AI assistants alike — and answer questions about my experience without inventing anything.
+
+**Solution.** React + Vite site prerendered in English and Spanish on Cloudflare Pages, with markdown exports for AI crawlers and an “Ask about Francisco” chat: a Pages Function ranks CV excerpts with Workers AI embeddings, answers only from them, and sits behind Turnstile with optional AI Gateway logging.
+
+**Impact.** Every page ships as indexable static HTML per language; questions the CV does not cover are refused without calling the chat model; 100+ automated tests run in CI on every change.
+
+**Stack:** React, Vite, Cloudflare Pages, Workers AI, Turnstile, Vitest
+
+- GitHub: https://github.com/franpandol/franpandol.github.io
+
 ### AWS Infra Report
 
 **Problem.** Cloud accounts accumulate idle resources, open security groups, and opaque networking — waste and risk that are hard to see without hours of console clicking.

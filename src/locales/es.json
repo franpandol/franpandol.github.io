@@ -150,6 +150,18 @@
       "description": "Casos de estudio en producción y backends open-source: problema, solución, impacto y stack."
     },
     "items": {
+      "task-manager-api": {
+        "name": "Task Manager API",
+        "problem": "Las herramientas de IA para programar escriben código plausible muy rápido, pero plausible no es correcto — condiciones de carrera, huecos de autorización y tests que no pueden fallar pasan desapercibidos si el proceso no está pensado para detectarlos.",
+        "solution": "Construí una API REST en Django (DRF, PostgreSQL, Celery + Redis, JWT) con el estilo services/selectors de HackSoft y un cliente React + TypeScript, por etapas con Claude Code: 15 ADRs escritos, tests que fallan primero, locks de fila en escrituras concurrentes, rate limiting en Redis, tipos del frontend generados desde el esquema OpenAPI y un CI de seis jobs.",
+        "impact": "459 tests de backend con 99% de cobertura, 230 tests de frontend y 45 tests E2E con Playwright; p95 ≤ 85 ms con 3 queries por listado sobre 1.000 tareas; 88 errores de la IA registrados con cómo se detectó y corrigió cada uno."
+      },
+      "this-portfolio": {
+        "name": "Este portfolio",
+        "problem": "Un sitio de CV tiene que funcionar para recruiters, buscadores y asistentes de IA por igual — y responder preguntas sobre mi experiencia sin inventar nada.",
+        "solution": "Sitio en React + Vite prerenderizado en inglés y español sobre Cloudflare Pages, con exportaciones en markdown para crawlers de IA y un chat “Preguntá sobre Francisco”: una Pages Function ordena fragmentos del CV con embeddings de Workers AI, responde solo a partir de ellos y está protegida con Turnstile, con logging opcional en AI Gateway.",
+        "impact": "Cada página se sirve como HTML estático indexable en cada idioma; las preguntas que el CV no cubre se rechazan sin llamar al modelo de chat; más de 100 tests automatizados corren en CI en cada cambio."
+      },
       "aws-infra-report": {
         "name": "AWS Infra Report",
         "problem": "Las cuentas cloud acumulan recursos ociosos, security groups abiertos y redes opacas — desperdicio y riesgo difíciles de ver sin horas en la consola.",

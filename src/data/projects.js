@@ -5,6 +5,24 @@
 
 export const selectedProjects = [
   {
+    id: "task-manager-api",
+    type: "personal",
+    stack: ["Python", "Django", "DRF", "PostgreSQL", "Celery", "Redis", "React", "TypeScript", "Playwright"],
+    repoUrl: "https://github.com/franpandol/django-task-management-services-and-selectors",
+    demoUrl: "",
+    image: null,
+    featured: true,
+  },
+  {
+    id: "this-portfolio",
+    type: "personal",
+    stack: ["React", "Vite", "Cloudflare Pages", "Workers AI", "Turnstile", "Vitest"],
+    repoUrl: "https://github.com/franpandol/franpandol.github.io",
+    demoUrl: "",
+    image: null,
+    featured: true,
+  },
+  {
     id: "aws-infra-report",
     type: "personal",
     stack: ["Python", "boto3", "AWS", "Mermaid"],
