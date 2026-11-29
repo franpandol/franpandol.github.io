@@ -4,26 +4,23 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.0.0"
   },
   "dependencies": {
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^14.3.1",
-    "@testing-library/user-event": "^14.5.2",
     "i18next": "^26.0.3",
     "i18next-browser-languagedetector": "^8.2.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-i18next": "^17.0.2",
     "react-icons": "^5.0.1",
-    "react-router-dom": "^6.30.3",
-    "web-vitals": "^2.1.4"
+    "react-router-dom": "^6.30.3"
   },
   "scripts": {
     "dev": "vite",
+    "dev:cf": "pnpm build && wrangler pages dev dist",
     "start": "vite",
     "generate:md": "node scripts/generate-site-md.mjs",
-    "build": "npm run generate:md && vite build",
+    "build": "pnpm generate:md && vite build",
     "preview": "vite preview",
     "test": "vitest run"
   },
@@ -40,13 +37,17 @@
     ]
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^14.3.1",
+    "@testing-library/user-event": "^14.5.2",
     "@vitejs/plugin-react": "^4.4.1",
     "autoprefixer": "^10.4.19",
     "jsdom": "^28.0.0",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.3",
-    "typescript": "^5.4.0",
     "vite": "^6.2.3",
-    "vitest": "^3.0.9"
-  }
+    "vitest": "^3.0.9",
+    "wrangler": "^4.169.0"
+  },
+  "packageManager": "pnpm@11.9.0"
 }

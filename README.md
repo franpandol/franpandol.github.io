@@ -5,41 +5,45 @@ React portfolio site with Vite, React Router, Tailwind CSS, and Vitest.
 
 ## Getting started
 
-**Prerequisites:** Node.js 20+ and npm.
+**Prerequisites:** Node.js 22 (see `.nvmrc`) and pnpm (`corepack enable` picks the version from `package.json`).
 
 ```bash
 git clone https://github.com/franpandol/franpandol.github.io.git
 cd franpandol.github.io
-npm install
+pnpm install
 ```
 
 ### Run locally
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
-Opens the Vite dev server (default [http://localhost:5173](http://localhost:5173)).
+Opens the Vite dev server (default [http://localhost:5173](http://localhost:5173)). It does not run the Pages Functions; to exercise `/api/chat` and the markdown middleware locally, use:
+
+```bash
+pnpm dev:cf
+```
 
 ### Tests
 
 ```bash
-npm test
+pnpm test
 ```
 
 ### Production build
 
 ```bash
-npm run build
-npm run preview
+pnpm build
+pnpm preview
 ```
 
-`npm run build` regenerates markdown for crawlers (`public/site.md`, `public/llms.txt`, and the CV markdown) from experience/locale data, then runs Vite.
+`pnpm build` regenerates markdown for crawlers (`public/site.md`, `public/llms.txt`, and the CV markdown) from experience/locale data, then runs Vite.
 
 Regenerate markdown alone:
 
 ```bash
-npm run generate:md
+pnpm generate:md
 ```
 
 ## Markdown for AI / ATS crawlers
@@ -69,8 +73,7 @@ Expect `text/markdown` for the Accept / ClaudeBot checks, and `text/html` for a 
 **Local middleware testing:** Vite preview only serves the static files. To exercise the Pages Function locally, use Wrangler after a build:
 
 ```bash
-npm run build
-npx wrangler pages dev dist
+pnpm dev:cf
 ```
 
 ## Deployment (Cloudflare Pages)
@@ -82,15 +85,15 @@ Hosting is on **Cloudflare Pages** (connected to this GitHub repository).
 | Setting | Value |
 |--------|--------|
 | Framework preset | None, or Vite (if offered) |
-| Build command | `npm run build` |
+| Build command | `pnpm build` |
 | Build output directory | `dist` |
 | Root directory | `/` (repository root) |
 
-**Node version:** set **Environment variable** `NODE_VERSION` to `20` or `22`, or pin in the Pages project settings if your dashboard exposes a Node version control.
+**Node version:** set **Environment variable** `NODE_VERSION` to `22` (matches `.nvmrc`; pnpm 11 needs a recent Node). Pages detects pnpm from `pnpm-lock.yaml` and the `packageManager` field.
 
 **Client-side routing:** [`public/_redirects`](public/_redirects) sends all paths to `index.html` so React Router works on direct loads and refresh. Pages Functions in [`functions/`](functions/) run ahead of that fallback for matching requests.
 
-**Environment variables:** add any `VITE_*` secrets (e.g. PostHog) under **Settings → Environment variables** for Production and Preview as needed.
+**Environment variables:** add any `VITE_*` build-time variables under **Settings → Environment variables** for Production and Preview as needed.
 
 **Custom domain:** attach your domain in **Custom domains**; DNS can stay on Cloudflare or follow their docs for external registrars.
 

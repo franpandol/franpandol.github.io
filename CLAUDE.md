@@ -4,17 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
+Package manager is pnpm (`packageManager` in package.json); do not add a package-lock.json.
+
 ```bash
-npm run dev          # Vite dev server at http://localhost:5173
-npm test             # Run tests once with Vitest
-npm run generate:md  # Regenerate public/site.md, llms.txt, CV markdown
-npm run build        # generate:md + production build → dist/
-npm run preview      # Serve the dist/ build locally
+pnpm dev             # Vite dev server at http://localhost:5173 (no Pages Functions)
+pnpm dev:cf          # Build, then serve dist/ + Pages Functions (/api/chat) via wrangler
+pnpm test            # Run tests once with Vitest
+pnpm generate:md     # Regenerate public/site.md, llms.txt, CV markdown
+pnpm build           # generate:md + production build → dist/
+pnpm preview         # Serve the dist/ build locally
 ```
 
 Run a single test file:
 ```bash
-npx vitest run src/components/RecruiterInterviewCta.test.jsx
+pnpm vitest run src/components/RecruiterInterviewCta.test.jsx
 ```
 
 ## Architecture
