@@ -41,7 +41,7 @@ function wantsMarkdown(request) {
 }
 
 function isPassthroughPath(pathname) {
-  if (pathname === "/site.md" || pathname === "/llms.txt") return true;
+  if (pathname === "/site.md" || pathname === "/llms.txt" || pathname === "/cv") return true;
   if (pathname.startsWith("/assets/")) return true;
   if (STATIC_EXT.test(pathname)) return true;
   return false;

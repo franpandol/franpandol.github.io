@@ -101,6 +101,19 @@ Hosting is on **Cloudflare Pages** (connected to this GitHub repository).
 
 **Custom domain:** attach your domain in **Custom domains**; DNS can stay on Cloudflare or follow their docs for external registrars.
 
+## Analytics
+
+- **Page views:** Cloudflare Web Analytics. Enable it once in the dashboard (**Workers & Pages → this project → Metrics → Web Analytics → Enable**); Pages then injects the beacon into every HTML response. No code or cookies involved.
+- **CV downloads:** the "Download CV" link goes to `/cv` ([`functions/cv.js`](functions/cv.js)), which writes one data point to the `cv_downloads` Analytics Engine dataset (binding `CV_DOWNLOADS` in `wrangler.jsonc`) and redirects to the PDF. Query it with the [SQL API](https://developers.cloudflare.com/analytics/analytics-engine/sql-api/):
+
+  ```sql
+  SELECT blob1 AS page, blob2 AS country, SUM(_sample_interval) AS downloads
+  FROM cv_downloads
+  WHERE timestamp > NOW() - INTERVAL '30' DAY
+  GROUP BY page, country
+  ORDER BY downloads DESC
+  ```
+
 ## Built with
 
 - [React](https://reactjs.org/)

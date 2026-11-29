@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { EMAIL } from "../constants/contact";
+import { CV_DOWNLOAD_URL, EMAIL } from "../constants/contact";
 
 // text-accent (#0f766e) ~5:1 on surface — passes WCAG AA
 const linkClass = "text-base text-accent underline-offset-4 hover:underline";
@@ -68,7 +68,7 @@ export const ContactContent = () => {
 
       <div className="mt-8 flex flex-wrap gap-x-4 gap-y-1">
         <a
-          href="/CV_Francisco_Pandol.pdf"
+          href={CV_DOWNLOAD_URL}
           download
           className={linkClass}
         >
