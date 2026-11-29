@@ -48,7 +48,7 @@ pnpm generate:md
 
 ## Markdown for AI / ATS crawlers
 
-The HTML site is a React SPA (empty shell without JS). Machine-readable copies of the same content:
+Every page is prerendered to static HTML at build time (see below), so crawlers and link previews get real content. Machine-readable copies of the same content:
 
 | URL | Purpose |
 |-----|---------|
@@ -91,7 +91,11 @@ Hosting is on **Cloudflare Pages** (connected to this GitHub repository).
 
 **Node version:** set **Environment variable** `NODE_VERSION` to `22` (matches `.nvmrc`; pnpm 11 needs a recent Node). Pages detects pnpm from `pnpm-lock.yaml` and the `packageManager` field.
 
-**Client-side routing:** [`public/_redirects`](public/_redirects) sends all paths to `index.html` so React Router works on direct loads and refresh. Pages Functions in [`functions/`](functions/) run ahead of that fallback for matching requests.
+**Prerendering:** `pnpm build` runs [`scripts/prerender.mjs`](scripts/prerender.mjs) after `vite build`. It renders every page in English and Spanish (`src/entry-server.jsx`) into flat files (`dist/skills.html`, `dist/es/skills.html`, …), which Pages serves at `/skills` and `/es/skills` without a trailing-slash redirect. Each file carries its own title, description, canonical, `hreflang` and Open Graph tags (`src/seo/pageMeta.js`). The build also writes `dist/404.html`, which Pages returns with a real 404 status for unknown paths, and `dist/sitemap.xml`. The browser hydrates the prerendered HTML and React Router takes over from there.
+
+**Redirects:** [`public/_redirects`](public/_redirects) only holds 301s for old URLs (`/work`, `/about`). Pages Functions in [`functions/`](functions/) run before static assets for matching requests.
+
+**Adding a page:** add the route in `src/App.jsx` and an entry in `PAGES` (`src/seo/pageMeta.js`) with `<key>.page.title` / `.description` in both locale files; prerendering and the sitemap pick it up.
 
 **Environment variables:** add any `VITE_*` build-time variables under **Settings → Environment variables** for Production and Preview as needed.
 

@@ -11,7 +11,7 @@ pnpm dev             # Vite dev server at http://localhost:5173 (no Pages Functi
 pnpm dev:cf          # Build, then serve dist/ + Pages Functions (/api/chat) via wrangler
 pnpm test            # Run tests once with Vitest
 pnpm generate:md     # Regenerate public/site.md, llms.txt, CV markdown
-pnpm build           # generate:md + production build → dist/
+pnpm build           # generate:md + vite build + prerender every page → dist/
 pnpm preview         # Serve the dist/ build locally
 ```
 
@@ -22,7 +22,7 @@ pnpm vitest run src/components/RecruiterInterviewCta.test.jsx
 
 ## Architecture
 
-React 18 SPA built with Vite, React Router v6, Tailwind CSS, and i18next (EN/ES). Hosted on Cloudflare Pages; `public/_redirects` routes all paths to `index.html` for client-side routing.
+React 18 SPA built with Vite, React Router v6, Tailwind CSS, and i18next (EN/ES). Hosted on Cloudflare Pages. Every page is prerendered at build time (`src/entry-server.jsx` + `scripts/prerender.mjs`) into flat `.html` files that the browser hydrates; per-page head tags and the sitemap come from `src/seo/pageMeta.js`. New pages need an entry in `PAGES` there. Render output must be deterministic (no `window`, `Date.now()` or storage reads during render — use effects), or hydration breaks; `src/entry-server.test.jsx` guards this.
 
 **Routing** (`src/App.jsx`): the same page routes (`/`, `/experience`, `/skills`, `/projects`, `/contact`) are mounted twice — English at the root and Spanish under `/es` — each wrapped in `src/routing/LangLayout.jsx`, which syncs i18n to the URL. `/work` and `/about` redirect; unmatched paths render `NotFoundPage`. Internal links must use `LocalizedLink` / `LocalizedNavLink` / `LocalizedNavigate` (`src/components/LocalizedLink.jsx`) so the `/es` prefix is kept; path helpers live in `src/routing/locale.js`.
 

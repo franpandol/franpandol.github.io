@@ -19,7 +19,7 @@
     "dev:cf": "pnpm build && wrangler pages dev dist",
     "start": "vite",
     "generate:md": "node scripts/generate-site-md.mjs",
-    "build": "pnpm generate:md && vite build",
+    "build": "pnpm generate:md && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run"
   },
