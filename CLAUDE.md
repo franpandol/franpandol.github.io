@@ -24,9 +24,9 @@ pnpm vitest run src/components/RecruiterInterviewCta.test.jsx
 
 React 18 SPA built with Vite, React Router v6, Tailwind CSS, and i18next (EN/ES). Hosted on Cloudflare Pages; `public/_redirects` routes all paths to `index.html` for client-side routing.
 
-**Routing** (`src/App.jsx`): flat route tree — `/`, `/experience`, `/about`, `/skills`, `/work`, `/projects`, `/blogs`, `/contact`. Unmatched paths redirect to `/`.
+**Routing** (`src/App.jsx`): the same page routes (`/`, `/experience`, `/skills`, `/projects`, `/contact`) are mounted twice — English at the root and Spanish under `/es` — each wrapped in `src/routing/LangLayout.jsx`, which syncs i18n to the URL. `/work` and `/about` redirect; unmatched paths render `NotFoundPage`. Internal links must use `LocalizedLink` / `LocalizedNavLink` / `LocalizedNavigate` (`src/components/LocalizedLink.jsx`) so the `/es` prefix is kept; path helpers live in `src/routing/locale.js`.
 
-**i18n** (`src/i18n.js`): all user-facing strings live in `src/locales/en.json` and `src/locales/es.json`. Language is detected from `localStorage` then browser preference, falling back to EN. When adding copy, add keys to both locale files.
+**i18n** (`src/i18n.js`): all user-facing strings live in `src/locales/en.json` and `src/locales/es.json`. The URL decides the language (`/es/...` = Spanish, everything else English). The stored choice (`localStorage` `i18nextLng`, written by `LanguageSwitcher`) or the browser language only drives the `LanguageSuggestion` banner — never a redirect. When adding copy, add keys to both locale files.
 
 **Experience data** (`src/data/`):
 - Source of truth: `experience.json` (EN) and `experience.es.json` (ES) — structured JSON with `experiences[]` and `skills`.

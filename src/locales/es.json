@@ -24,7 +24,11 @@
   "hero": {
     "kicker": "Liderazgo en software · Backend",
     "subtitle": "Líder técnico backend · Python y Node.js · Sistemas escalables",
-    "badges": ["Más de 10 años", "Python y Node.js", "Agentes de IA (Gemini, Claude Code)"],
+    "badges": [
+      "Más de 10 años",
+      "Python y Node.js",
+      "Agentes de IA (Gemini, Claude Code)"
+    ],
     "ctaContact": "Contactame",
     "ctaExperience": "Ver experiencia",
     "downloadPdf": "Descargar CV (PDF)",
@@ -216,5 +220,14 @@
     "turnstileError": "Falló la verificación anti-bots. Reiniciá el desafío e intentá de nuevo, o escribí por email.",
     "emptyState": "Probá: \"¿Qué stack de backend usa?\" o \"¿Está disponible para entrevistas?\"",
     "ctaLine": "¿Querés seguir la conversación? Escribí a {{email}} para coordinar una entrevista."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "Esta página no existe o fue movida.",
+    "home": "Ir al inicio"
+  },
+  "langSuggestion": {
+    "action": "Ver en español",
+    "dismiss": "Cerrar"
   }
 }

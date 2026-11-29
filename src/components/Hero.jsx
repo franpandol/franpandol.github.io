@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { LocalizedLink as Link } from "./LocalizedLink";
 import { Trans, useTranslation } from "react-i18next";
 import { EMAIL } from "../constants/contact";
 

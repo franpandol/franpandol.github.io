@@ -24,7 +24,11 @@
   "hero": {
     "kicker": "Software leadership · Backend",
     "subtitle": "Backend Tech Lead · Python & Node.js · Scalable Systems",
-    "badges": ["10+ years", "Python & Node.js", "AI-agent engineering (Gemini, Claude Code)"],
+    "badges": [
+      "10+ years",
+      "Python & Node.js",
+      "AI-agent engineering (Gemini, Claude Code)"
+    ],
     "ctaContact": "Contact me",
     "ctaExperience": "View experience",
     "downloadPdf": "Download CV (PDF)",
@@ -216,5 +220,14 @@
     "turnstileError": "Bot check failed. Refresh the challenge and try again, or email directly.",
     "emptyState": "Try: \"What backend stack does he use?\" or \"Is he available for interviews?\"",
     "ctaLine": "Want to talk further? Email {{email}} to schedule an interview."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved.",
+    "home": "Go to the home page"
+  },
+  "langSuggestion": {
+    "action": "View in English",
+    "dismiss": "Dismiss"
   }
 }

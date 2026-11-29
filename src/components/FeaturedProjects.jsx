@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { LocalizedLink as Link } from "./LocalizedLink";
 import { useTranslation } from "react-i18next";
 import ProjectCard from "./ProjectCard";
 import { useProjects } from "../hooks/useProjects";
