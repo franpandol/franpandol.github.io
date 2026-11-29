@@ -8,6 +8,8 @@
   "analytics_engine_datasets": [{ "binding": "CV_DOWNLOADS", "dataset": "cv_downloads" }],
   "vars": {
     "NODE_VERSION": "22",
+    // Pages' build image ignores packageManager; pin pnpm to match package.json.
+    "PNPM_VERSION": "11.9.0",
     "TURNSTILE_HOSTNAMES": "franpandol.com"
   }
 }
