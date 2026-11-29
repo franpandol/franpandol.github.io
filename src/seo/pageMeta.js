@@ -6,7 +6,7 @@ import i18n from "../i18n";
 import { SUPPORTED_LANGS, langFromPath, localizePath, stripLang } from "../routing/locale";
 
 export const SITE_URL = "https://franpandol.com";
-export const OG_IMAGE = `${SITE_URL}/og-franpandol.png`;
+export const OG_IMAGE = `${SITE_URL}/og-franpandol.jpg`;
 
 /** Indexable pages. `key` is the locale namespace holding `page.title` / `page.description`. */
 export const PAGES = [

@@ -6,7 +6,7 @@ export default defineConfig({
   base: "/",
   build: {
     outDir: "dist",
-    sourcemap: true,
+    sourcemap: "hidden", // maps for debugging, not referenced from the served JS
   },
   test: {
     globals: true,

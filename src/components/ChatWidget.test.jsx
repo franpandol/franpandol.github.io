@@ -37,6 +37,12 @@ function mockTurnstile(token = "test-turnstile-token") {
   };
 }
 
+// The panel is code-split: opening it resolves a dynamic import first.
+async function openChat() {
+  fireEvent.click(screen.getByRole("button", { name: /Open chat about Francisco's experience/i }));
+  await screen.findByText("Ask about Francisco");
+}
+
 beforeEach(async () => {
   await i18n.changeLanguage("en");
   mockTurnstile();
@@ -65,9 +71,7 @@ test("opening the launcher shows the panel", async () => {
     </I18nextProvider>
   );
 
-  fireEvent.click(screen.getByRole("button", { name: /Open chat about Francisco's experience/i }));
-
-  expect(screen.getByText("Ask about Francisco")).toBeInTheDocument();
+  await openChat();
   await waitFor(() => {
     expect(window.turnstile.render).toHaveBeenCalled();
   });
@@ -87,7 +91,7 @@ test("sending a message streams the assistant reply into view", async () => {
     </I18nextProvider>
   );
 
-  fireEvent.click(screen.getByRole("button", { name: /Open chat about Francisco's experience/i }));
+  await openChat();
   fireEvent.change(screen.getByPlaceholderText("Ask a question…"), {
     target: { value: "What does he work with?" },
   });
@@ -126,7 +130,7 @@ test("also parses the older flat {response} chunk shape as a fallback", async ()
     </I18nextProvider>
   );
 
-  fireEvent.click(screen.getByRole("button", { name: /Open chat about Francisco's experience/i }));
+  await openChat();
   fireEvent.change(screen.getByPlaceholderText("Ask a question…"), {
     target: { value: "Hey" },
   });
@@ -150,7 +154,7 @@ test("shows an error message when the request fails", async () => {
     </I18nextProvider>
   );
 
-  fireEvent.click(screen.getByRole("button", { name: /Open chat about Francisco's experience/i }));
+  await openChat();
   fireEvent.change(screen.getByPlaceholderText("Ask a question…"), {
     target: { value: "Anything" },
   });
@@ -173,10 +177,26 @@ test("copying the email uses the clipboard", async () => {
     </I18nextProvider>
   );
 
-  fireEvent.click(screen.getByRole("button", { name: /Open chat about Francisco's experience/i }));
+  await openChat();
   fireEvent.click(screen.getByRole("button", { name: "Copy" }));
 
   await waitFor(() => {
     expect(writeText).toHaveBeenCalledWith("hire@franpandol.com");
   });
+});
+
+test("closing the panel returns to the launcher", async () => {
+  render(
+    <I18nextProvider i18n={i18n}>
+      <ChatWidget />
+    </I18nextProvider>
+  );
+
+  await openChat();
+  fireEvent.click(screen.getByRole("button", { name: /close chat/i }));
+
+  expect(screen.queryByText("Ask about Francisco")).not.toBeInTheDocument();
+  expect(
+    screen.getByRole("button", { name: /Open chat about Francisco's experience/i })
+  ).toBeInTheDocument();
 });
