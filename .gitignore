@@ -29,3 +29,6 @@ yarn-error.log*
 
 # wrangler local state
 .wrangler/
+
+# personal writing drafts (not site content)
+ia_custom_response*.md
