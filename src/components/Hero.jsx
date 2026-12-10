@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { LocalizedLink as Link } from "./LocalizedLink";
 import { Trans, useTranslation } from "react-i18next";
-import { EMAIL } from "../constants/contact";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "../constants/contact";
 
 // text-accent (#0f766e) ~5:1 on surface — passes WCAG AA
 const textLink = "text-sm text-accent underline-offset-4 hover:underline";
@@ -130,7 +130,7 @@ const Hero = () => {
 
                 <div className="mt-5 flex flex-col gap-2 border-t border-surface-border pt-5">
                   <a
-                    href="https://github.com/franpandol"
+                    href={GITHUB_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={textLink}
@@ -138,7 +138,7 @@ const Hero = () => {
                     GitHub
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/franciscopandol/en/"
+                    href={LINKEDIN_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={textLink}

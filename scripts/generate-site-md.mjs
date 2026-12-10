@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { EMAIL } from "../src/constants/contact.js";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "../src/constants/contact.js";
 import { dailyWindows, TIMEZONE_IANA } from "../src/data/availability.js";
 import { selectedProjects } from "../src/data/projects.js";
 
@@ -18,8 +18,6 @@ const experience = JSON.parse(
 );
 const en = JSON.parse(readFileSync(join(root, "src/locales/en.json"), "utf8"));
 
-const GITHUB_URL = "https://github.com/franpandol";
-const LINKEDIN_URL = "https://www.linkedin.com/in/franciscopandol/en/";
 const SITE_URL = "https://franpandol.com";
 const CV_MD_FILENAME = "cv_markdown_en_Francisco_Pandol.md";
 

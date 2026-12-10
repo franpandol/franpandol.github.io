@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CV_DOWNLOAD_URL, EMAIL } from "../constants/contact";
+import { CV_DOWNLOAD_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from "../constants/contact";
 
 // text-accent (#0f766e) ~5:1 on surface — passes WCAG AA
 const linkClass = "text-base text-accent underline-offset-4 hover:underline";
@@ -46,7 +46,7 @@ export const ContactContent = () => {
         </div>
         <p>
           <a
-            href="https://github.com/franpandol"
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className={linkClass}
@@ -56,7 +56,7 @@ export const ContactContent = () => {
         </p>
         <p>
           <a
-            href="https://www.linkedin.com/in/franciscopandol/en/"
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className={linkClass}

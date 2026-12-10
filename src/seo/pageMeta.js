@@ -4,6 +4,7 @@
  */
 import i18n from "../i18n";
 import { SUPPORTED_LANGS, langFromPath, localizePath, stripLang } from "../routing/locale";
+import { renderPersonJsonLd } from "./personJsonLd";
 
 export const SITE_URL = "https://franpandol.com";
 export const OG_IMAGE = `${SITE_URL}/og-franpandol.jpg`;
@@ -42,6 +43,7 @@ export const getPageMeta = (pathname) => {
 
   return {
     lang,
+    path,
     title,
     description,
     noindex: !page,
@@ -84,6 +86,8 @@ export const renderHeadTags = (meta) => {
     tags.push(
       `<link rel="alternate" hreflang="x-default" href="${e(meta.alternates.en)}" />`
     );
+    const jsonLd = renderPersonJsonLd(meta, SITE_URL, OG_IMAGE);
+    if (jsonLd) tags.push(jsonLd);
   }
   return tags.join("\n    ");
 };

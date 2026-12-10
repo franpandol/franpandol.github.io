@@ -1,5 +1,12 @@
 export const EMAIL = "hire@franpandol.com";
 
+/** Public profiles linked from the site and used as Person `sameAs` URLs. */
+export const GITHUB_URL = "https://github.com/franpandol";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/franciscopandol/en/";
+
+/** Legal name used on the CV export. */
+export const PROFILE_ALTERNATE_NAME = "Francisco Julio Pandol Avalos";
+
 /** The CV PDF as served from public/. */
 export const CV_PDF_PATH = "/CV_Francisco_Pandol.pdf";
 

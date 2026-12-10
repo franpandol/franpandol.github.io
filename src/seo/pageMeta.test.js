@@ -60,6 +60,87 @@ describe("renderHeadTags", () => {
     expect(html).toContain('<meta name="robots" content="noindex" />');
     expect(html).not.toContain('rel="canonical"');
   });
+
+  test("404 pages omit Person JSON-LD", () => {
+    const html = renderHeadTags(getPageMeta("/nope"));
+    expect(html).not.toContain("application/ld+json");
+  });
+});
+
+const readJsonLd = (html) => {
+  const match = html.match(
+    /<script type="application\/ld\+json" data-seo="person">([\s\S]*?)<\/script>/
+  );
+  expect(match).not.toBeNull();
+  return JSON.parse(match[1]);
+};
+
+const graphNode = (data, type) => data["@graph"].find((node) => node["@type"] === type);
+
+describe("Person JSON-LD", () => {
+  test("home page describes Francisco Pandol from the profile sources", () => {
+    const html = renderHeadTags(getPageMeta("/"));
+    const data = readJsonLd(html);
+    const person = graphNode(data, "Person");
+    const page = graphNode(data, "ProfilePage");
+
+    expect(data["@context"]).toBe("https://schema.org");
+    expect(person["@id"]).toBe(`${SITE_URL}/#person`);
+    expect(person.name).toBe("Francisco Pandol");
+    expect(person.alternateName).toBe("Francisco Julio Pandol Avalos");
+    expect(person.url).toBe(`${SITE_URL}/`);
+    expect(person.email).toBe("hire@franpandol.com");
+    expect(person.image).toBe(`${SITE_URL}/og-franpandol.jpg`);
+    expect(person.jobTitle).toBe("Backend Tech Lead");
+    expect(person.worksFor).toEqual({
+      "@type": "Organization",
+      name: "Dexter Development",
+    });
+    expect(person.description).toBe(getPageMeta("/").description);
+    expect(person.sameAs).toEqual([
+      "https://github.com/franpandol",
+      "https://www.linkedin.com/in/franciscopandol/en/",
+    ]);
+    expect(person.knowsAbout).toContain("Python");
+    expect(person.knowsAbout).toContain("Django");
+    expect(page.url).toBe(`${SITE_URL}/`);
+    expect(page.mainEntity).toEqual({ "@id": `${SITE_URL}/#person` });
+    expect(page.inLanguage).toBe("en");
+  });
+
+  test("Spanish pages localize the person description and current role", () => {
+    const data = readJsonLd(renderHeadTags(getPageMeta("/es")));
+    const person = graphNode(data, "Person");
+    const page = graphNode(data, "ProfilePage");
+
+    expect(person.jobTitle).toBe("Líder técnico backend");
+    expect(person.description).toBe(getPageMeta("/es").description);
+    expect(person.knowsAbout).toContain("Sistemas distribuidos");
+    expect(page.url).toBe(`${SITE_URL}/es`);
+    expect(page.inLanguage).toBe("es");
+  });
+
+  test("inner pages keep the same Person and describe the current page", () => {
+    const data = readJsonLd(renderHeadTags(getPageMeta("/skills")));
+    const person = graphNode(data, "Person");
+    const page = graphNode(data, "WebPage");
+
+    expect(person["@id"]).toBe(`${SITE_URL}/#person`);
+    expect(page.url).toBe(`${SITE_URL}/skills`);
+    expect(page.name).toBe("Skills · Francisco Pandol");
+    expect(page.about).toEqual({ "@id": `${SITE_URL}/#person` });
+  });
+
+  test("escapes markup so profile text cannot close the script tag", () => {
+    const html = renderHeadTags({
+      ...getPageMeta("/"),
+      description: 'Uses </script><script>alert(1)</script> & "quotes"',
+    });
+    expect(html).not.toContain("</script><script>");
+    expect(html).toContain("\\u003c/script\\u003e");
+    const page = graphNode(readJsonLd(html), "ProfilePage");
+    expect(page.description).toBe('Uses </script><script>alert(1)</script> & "quotes"');
+  });
 });
 
 describe("buildSitemap", () => {

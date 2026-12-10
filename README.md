@@ -91,7 +91,7 @@ Hosting is on **Cloudflare Pages** (connected to this GitHub repository).
 
 **Node version:** set **Environment variable** `NODE_VERSION` to `22` (matches `.nvmrc`; pnpm 11 needs a recent Node). Pages detects pnpm from `pnpm-lock.yaml` and the `packageManager` field.
 
-**Prerendering:** `pnpm build` runs [`scripts/prerender.mjs`](scripts/prerender.mjs) after `vite build`. It renders every page in English and Spanish (`src/entry-server.jsx`) into flat files (`dist/skills.html`, `dist/es/skills.html`, …), which Pages serves at `/skills` and `/es/skills` without a trailing-slash redirect. Each file carries its own title, description, canonical, `hreflang` and Open Graph tags (`src/seo/pageMeta.js`). The build also writes `dist/404.html`, which Pages returns with a real 404 status for unknown paths, and `dist/sitemap.xml`. The browser hydrates the prerendered HTML and React Router takes over from there.
+**Prerendering:** `pnpm build` runs [`scripts/prerender.mjs`](scripts/prerender.mjs) after `vite build`. It renders every page in English and Spanish (`src/entry-server.jsx`) into flat files (`dist/skills.html`, `dist/es/skills.html`, …), which Pages serves at `/skills` and `/es/skills` without a trailing-slash redirect. Each file carries its own title, description, canonical, `hreflang`, Open Graph tags, and Person JSON-LD (`src/seo/pageMeta.js`). The build also writes `dist/404.html`, which Pages returns with a real 404 status for unknown paths, and `dist/sitemap.xml`. The browser hydrates the prerendered HTML and React Router takes over from there.
 
 **Redirects:** [`public/_redirects`](public/_redirects) only holds 301s for old URLs (`/work`, `/about`). Pages Functions in [`functions/`](functions/) run before static assets for matching requests.
 
